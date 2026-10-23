@@ -1,6 +1,6 @@
 {
   "name": "stackpod",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Generate a .devcontainer/ from a repo's manifests, using the official devcontainer templates. Offline, deterministic, no AI.",
   "license": "MIT",
   "author": "kozer",

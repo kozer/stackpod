@@ -17,8 +17,10 @@ export interface Detection {
 const read = (dir: string, f: string) => {
 	try { return fs.readFileSync(path.join(dir, f), 'utf8'); } catch { return ''; }
 };
-const major = (spec: string) => spec.match(/(\d+)/)?.[1];
-const minor = (spec: string) => spec.match(/(\d+\.\d+)/)?.[1];
+// A bare lower bound (">=18") is a floor, not a pin: leave it to the current default.
+const floor = (spec: string) => /^\s*>/.test(spec);
+const major = (spec: string) => (floor(spec) ? undefined : spec.match(/(\d+)/)?.[1]);
+const minor = (spec: string) => (floor(spec) ? undefined : spec.match(/(\d+\.\d+)/)?.[1]);
 
 const SKIP = /^(\..*|node_modules|venv|target|build|dist|vendor|__pycache__)$/;
 
